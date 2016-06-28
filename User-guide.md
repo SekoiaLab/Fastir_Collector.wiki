@@ -6,22 +6,22 @@ FastIR Collector is designed to be easy-to-use. A simple double-click is enough 
 * fs ;
 * health.
 
-Once executed, a folder is created in the folder where the collector is and contains the collector’s results.
+Once executed, a folder is created in the path where the collector is located and it is filled with the collector’s results.
 The “dump” and “filecatcher” packages are not included in the default configuration. It is required to explicitly add them in the configuration in order to execute these packages.
-Beware however, since the use of those packages are more time consuming and may take while before finishing.
-FastIR Collector is configurable with the use of configuration files called “profiles”. It is possible to individually specify which packages should be used and many more options to fine-tune the extraction.
+Beware however, since the use of those packages are more time consuming and may take time before finishing.
+FastIR Collector is configurable with the use of configuration files called “profiles”. It is possible to individually specify which package should be used and many more options to fine-tune the extraction.
 The use of different profiles can be specified using the command line options:
 FastIR.exe --profile <profile.conf>
 
 ## Creating a profile
-A profile file is composed of many blocks of options (between brackets) and individual options.
+A profile file is composed of many sections with options (between brackets) and individual options.
 
 `[profiles]`
 
 `packages=fast`
 
-Here, profiles is a block, packages is an option and its value is “fast”
-The different blocks of options are: profiles, dump, output, filecatcher, modules, pe, yara.
+Here, profiles is a section, packages is an option and its value is “fast”
+The different sections of options are: profiles, dump, output, filecatcher, modules, pe, yara.
 
 ### The « profile » block
 
@@ -30,29 +30,29 @@ The profile block is composed of a single option: packages.
 **The packages option**
 
 The packages options allows to specify which packages should be executed by FastIR Collector.
-The different available packages are:
-* registry: the registry extracting package ;
-* memory: the in-memory processes extracting package ;
-* evt: the log files extracting package ;
-* fs: the filesystem extracting package ;
-* health: the WMI based extracting package, several different kinds of information are extracted here ;
-* dump: the classic forensic artifacts extracting package ;
-* filecatcher: the file extracting package, based on several given rules. 
+The different available packages are listed below:
+* registry: registry extracting package ;
+* memory: in-memory processes extracting package ;
+* evt: log files extracting package ;
+* fs: filesystem extracting package ;
+* health: WMI based extracting package, several different kinds of information are extracted here ;
+* dump: classic forensic artifacts extracting package ;
+* filecatcher: file extracting package, based on several given rules. 
 
-The special package “fast” regroup the registry, memory, evt, fs and health packages.
+The special package “fast” embeds the registry, memory, evt, fs and health packages.
 It is also possible to manually specify which package should be executed, by separating each package with commas.
 
 Example: `packages=registry,evt,health`
 
-If the “dump” or “filecatcher” or “Registry”  packages are specified, it is required to define additional options blocks, respectively “The dump block” and “The filecatcher block”.
+If the “dump” or “filecatcher” or “Registry”  packages are specified, it is required to define additional option sections, respectively “The dump section” and “The filecatcher section”.
 
-### The « dump » block
+### The « dump » section
 
-The dump block is composed of 2 options, dump and mft_export.
+The dump section is composed of 2 options, dump and mft_export.
 
 **The dump option**
 
-It is the most important option in the block. The analyst is able to specify which type of dump should be produced. The different kinds of dump are:
+It is the most important option in the block. The analyst is able to specify which type of dump should be produced. The different kinds of dump are listed below:
 
 * mft: Master File Table of the NTFS filesystem ;
 * mbr: Master Boot Record ;
@@ -71,11 +71,11 @@ This option is only used when the MFT dump option is activated. It can specify t
 either by dumping the whole raw MFT file, or by computing the MFT contents and outputting them in a CSV file.
 The possible values are False, to dump only the raw MFT file, or False, to compute the contents of the MFT and generate a CSV output or JSON output.
 
-### The « extension » block
+### The « extension » section
 
-###  The « registry » block 
+###  The « registry » section 
 
-The “registry” block is composed of 3 options:
+The “registry” section is composed of 3 options:
 
 *custom_registry_keys
 *registry_recursive
@@ -93,13 +93,13 @@ The 'registry_recursive' is a boolean 'True' or 'False' if the dump of custom re
 
 the get_autoruns option is a boolean 'True' or 'False' to catch files recorded in autoruns registry
 
-### The « output » block
+### The « output » section
 
-The “output” block is composed of 6 options: type, destination, dir, share, share_login and share_password.
+The “output” section is composed of 6 options: type, destination, dir, share, share_login and share_password.
 
 **The type option**
 
-Specifies which type of output should be generated by the collector. As of today, the only available output is csv.
+Specifies which type of output should be generated by the collector. As of today, the only available output format is csv.
 
 **The destination option**
 
@@ -119,9 +119,9 @@ the network share.
 This option is only used if the share option is specified. FastIR Collector can use the specified information to connect to the remote network share if it is protected by credentials.
 Since those information are stored in clear text in the file, it is of utmost importance to appropriately protect this profile.
 
-### The « filecatcher » block
+### The « filecatcher » section
 
-The filecatcher block is composed of 10 options: path, recursively, mime_filter, mime_zip, compare, size_min, size_max, ext_file, zip_ext_file and zip.
+The filecatcher section is composed of 10 options: path, recursively, mime_filter, mime_zip, compare, size_min, size_max, ext_file, zip_ext_file and zip.
 
 **The path option**
 
@@ -167,19 +167,19 @@ Specifies the minimum and maximum size of the files to be retrieved. Sizes shoul
 Specifies if FastIR Collector should generate or not a ZIP archive containing all files matching the mime_zip and zip_ext_file options.
 Possible values are True, to generate a ZIP archive, or False, to not generate a ZIP archive.
 
-### The « modules » block
+### The « modules » section
 
-Specifies additional option blocks that will be loaded by the filecatcher. Users should not modify this section.
+Specifies additional option section that will be loaded by the filecatcher. Users should not modify this section.
 
-### The « pe » block
+### The « pe » section
 
-The pe block is composed of 4 options: 
+The pe section is composed of 4 options: 
 * pe_mime_type,
 * filtered_certificates, 
 * cert_filtered_issuer,
 * cert_filtered_subject.
 
-This block is an additional filter for the filecatcher package.
+This section is an additional filter for the filecatcher package.
 
 **The pe_mime_type option**
 
@@ -200,13 +200,13 @@ Values are certification authorities names separated by pipes (“|”).
 Filters executables depending on the certificate subject.
 Values are certification subjects separated by pipes (“|”).
 
-### The « yara » block
+### The « yara » section
 
-The yara block is composed of 2 options:
+The yara section is composed of 2 options:
 * filtered_yara 
 * dir_rules.
 
-This block is an additional filter for the filecatcher package.
+This section is an additional filter for the filecatcher package.
 
 **The filtered_yara option**
 
