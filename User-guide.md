@@ -13,7 +13,7 @@ FastIR Collector is configurable with the use of configuration files called “p
 The use of different profiles can be specified using the command line options:
 FastIR.exe --profile <profile.conf>
 
-## 2.1. Creating a profile
+## Creating a profile
 A profile file is composed of many blocks of options (between brackets) and individual options.
 
 `[profiles]`
@@ -23,7 +23,7 @@ A profile file is composed of many blocks of options (between brackets) and indi
 Here, profiles is a block, packages is an option and its value is “fast”
 The different blocks of options are: profiles, dump, output, filecatcher, modules, pe, yara.
 
-### 2.1.1. The « profile » block
+### The « profile » block
 
 The profile block is composed of a single option: packages.
 
@@ -46,7 +46,7 @@ Example: `packages=registry,evt,health`
 
 If the “dump” or “filecatcher” or “Registry”  packages are specified, it is required to define additional options blocks, respectively “The dump block” and “The filecatcher block”.
 
-### 2.1.2. The « dump » block
+### The « dump » block
 
 The dump block is composed of 2 options, dump and mft_export.
 
@@ -93,7 +93,7 @@ The 'registry_recursive' is a boolean 'True' or 'False' if the dump of custom re
 
 the get_autoruns option is a boolean 'True' or 'False' to catch files recorded in autoruns registry
 
-### 2.1.5. The « output » block
+### The « output » block
 
 The “output” block is composed of 6 options: type, destination, dir, share, share_login and share_password.
 
@@ -119,7 +119,7 @@ the network share.
 This option is only used if the share option is specified. FastIR Collector can use the specified information to connect to the remote network share if it is protected by credentials.
 Since those information are stored in clear text in the file, it is of utmost importance to appropriately protect this profile.
 
-### 2.1.6. The « filecatcher » block
+### The « filecatcher » block
 
 The filecatcher block is composed of 10 options: path, recursively, mime_filter, mime_zip, compare, size_min, size_max, ext_file, zip_ext_file and zip.
 
@@ -167,11 +167,11 @@ Specifies the minimum and maximum size of the files to be retrieved. Sizes shoul
 Specifies if FastIR Collector should generate or not a ZIP archive containing all files matching the mime_zip and zip_ext_file options.
 Possible values are True, to generate a ZIP archive, or False, to not generate a ZIP archive.
 
-**2.1.7. The « modules » block**
+### The « modules » block
 
 Specifies additional option blocks that will be loaded by the filecatcher. Users should not modify this section.
 
-**2.1.8. The « pe » block**
+### The « pe » block
 
 The pe block is composed of 4 options: 
 * pe_mime_type,
@@ -200,7 +200,7 @@ Values are certification authorities names separated by pipes (“|”).
 Filters executables depending on the certificate subject.
 Values are certification subjects separated by pipes (“|”).
 
-### 2.1.7. The « yara » block
+### The « yara » block
 
 The yara block is composed of 2 options:
 * filtered_yara 
