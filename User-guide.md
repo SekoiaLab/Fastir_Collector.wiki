@@ -91,6 +91,7 @@ Unused at the moment.
 Specifies in which folder the results should be stored. By default, the folder is created in the same path as the one where FastIR Collector is executed. It is possible to specify absolute path (e.g. “C:\output_folder”) to modify this behavior. The share option also modifies this behavior, by making FastIR Collector create the folder on the specified remote share.
 
 **The share option**
+
 Specifies a remote network share to store the results. The folder specified in the dir option will be created on 
 the network share.
 
