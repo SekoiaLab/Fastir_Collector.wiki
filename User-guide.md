@@ -71,7 +71,9 @@ This option is only used when the MFT dump option is activated. It can specify t
 either by dumping the whole raw MFT file, or by computing the MFT contents and outputting them in a CSV file.
 The possible values are False, to dump only the raw MFT file, or False, to compute the contents of the MFT and generate a CSV output or JSON output.
 
-### 2.1.3 the « registry » block 
+### The « extension » block
+
+###  The « registry » block 
 
 The “registry” block is composed of 3 options:
 
@@ -91,7 +93,7 @@ The 'registry_recursive' is a boolean 'True' or 'False' if the dump of custom re
 
 the get_autoruns option is a boolean 'True' or 'False' to catch files recorded in autoruns registry
 
-### 2.1.4. The « output » block
+### 2.1.5. The « output » block
 
 The “output” block is composed of 6 options: type, destination, dir, share, share_login and share_password.
 
@@ -117,7 +119,7 @@ the network share.
 This option is only used if the share option is specified. FastIR Collector can use the specified information to connect to the remote network share if it is protected by credentials.
 Since those information are stored in clear text in the file, it is of utmost importance to appropriately protect this profile.
 
-### 2.1.4. The « filecatcher » block
+### 2.1.6. The « filecatcher » block
 
 The filecatcher block is composed of 10 options: path, recursively, mime_filter, mime_zip, compare, size_min, size_max, ext_file, zip_ext_file and zip.
 
@@ -165,11 +167,11 @@ Specifies the minimum and maximum size of the files to be retrieved. Sizes shoul
 Specifies if FastIR Collector should generate or not a ZIP archive containing all files matching the mime_zip and zip_ext_file options.
 Possible values are True, to generate a ZIP archive, or False, to not generate a ZIP archive.
 
-**2.1.5. The « modules » block**
+**2.1.7. The « modules » block**
 
 Specifies additional option blocks that will be loaded by the filecatcher. Users should not modify this section.
 
-**2.1.6. The « pe » block**
+**2.1.8. The « pe » block**
 
 The pe block is composed of 4 options: 
 * pe_mime_type,
