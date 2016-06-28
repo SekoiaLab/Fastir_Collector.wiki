@@ -71,8 +71,25 @@ This option is only used when the MFT dump option is activated. It can specify t
 either by dumping the whole raw MFT file, or by computing the MFT contents and outputting them in a CSV file.
 The possible values are False, to dump only the raw MFT file, or False, to compute the contents of the MFT and generate a CSV output or JSON output.
 
-### 2.1.3 registry
+### 2.1.3 the « registry » block 
 
+The “registry” block is composed of 3 options:
+
+*custom_registry_keys
+*registry_recursive
+*get_autoruns
+
+**custom_registry_keys and registry_recursive**
+
+The “custom_registry_keys“ option is the path of registry to dump 
+
+Example `custom_registry_keys=HKCU\SOFTWARE\Locky`
+
+The 'registry_recursive' is a boolean 'True' or 'False' if the dump of custom registry is recursive or not.
+
+**get_autoruns**
+
+the get_autoruns option is a boolean 'True' or 'False' to catch files recorded in autoruns registry
 
 ### 2.1.4. The « output » block
 
