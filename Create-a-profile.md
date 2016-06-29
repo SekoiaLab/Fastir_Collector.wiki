@@ -1,4 +1,3 @@
-# User guide
 FastIR Collector is designed to be easy-to-use. A simple double-click is enough to launch the extraction. The default profile uses the “fast” configuration, containing all the fastest packages for the decision making. The “fast” configuration includes the following packages:
 * registry ;
 * memory ;
