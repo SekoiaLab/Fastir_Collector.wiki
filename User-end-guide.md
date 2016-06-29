@@ -8,29 +8,29 @@ FastIR Collector requires administrative rights in order to collect all the nece
 As such, on Windows Vista and above:
 ## 1. In the same directory containing the binary, right clic on **FastIR_x64.exe** and select "Run as administrator"
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/run_as_administrator.png)
 
 A command prompt appears:
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/FastIR_start_x64_empty.png)
 
 It then starts the collection, printing the status of the collection process:
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/FastIR_start_x64.png)
 
 After a few minutes, the command prompt automatically closes and a new folder called **output** appears in the folder containing the FastIR Collector binary:
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/Output_folder.png)
 
 If the collection successfully completes, the output folder should contain another folder called `<DATE>_<HOUR>` of the execution. It contains several files:
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/Collect_output.png)
 
 If only three elements appear in this folder, it means the binary has not been executed under administrative rights.
 
 ## 2- Once all the elements have been collected, compress the output folder using a program such as 7-zip:
 
-<photo to add>
+![](http://www.sekoia.fr/blog/wp-content/uploads/2016/06/zip_archive.png)
 
 ## 3- Send the compressed file in an encrypted email at cert@sekoia.fr.
 
