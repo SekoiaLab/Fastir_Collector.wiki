@@ -23,7 +23,7 @@ A profile file is composed of many sections with options (between brackets) and 
 Here, profiles is a section, packages is an option and its value is “fast”
 The different sections of options are: profiles, dump, output, filecatcher, modules, pe, yara.
 
-### The « profile » block
+### The « profile » section
 
 The profile block is composed of a single option: packages.
 
@@ -73,10 +73,10 @@ The possible values are False, to dump only the raw MFT file, or False, to compu
 
 ### The « extension » section
 
-The “random” section  is composed of 1 option:
+The “extention” section  is composed of 1 option:
 * random
 
-**random**
+**random option**
 
 random is a boolean 'True' or 'False' to radomize the extions of results files to by pass encryption by extension of ransomware 
 
@@ -84,9 +84,9 @@ random is a boolean 'True' or 'False' to radomize the extions of results files t
 
 The “registry” section is composed of 3 options:
 
-*custom_registry_keys
-*registry_recursive
-*get_autoruns
+* custom_registry_keys,
+* registry_recursive,
+* get_autoruns.
 
 **custom_registry_keys and registry_recursive**
 
