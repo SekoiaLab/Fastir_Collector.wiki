@@ -134,9 +134,9 @@ The filecatcher section is composed of 10 options: path, recursively, mime_filte
 **The path option**
 
 Specifies where FastIR Collector will execute the filecatcher. It is possible to specify environment variables such as %USERPROFILE, %PUBLIC%, etc.
-In order to specify multiple folders to search in, values should be comma-separated.
+In order to specify multiple folders to search in, values should be pipe-separated.
 
-Example: `path=%USERPROFILE%,%PUBLIC%,C:\tmp`
+Example: `path=%USERPROFILE%|%PUBLIC%|C:\tmp`
 
 **The recursively option**
 
